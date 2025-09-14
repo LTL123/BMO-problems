@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英国数学奥林匹克竞赛题目</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            padding: 2rem;
+        }
+
+        .problem {
+            margin-bottom: 2rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .problem:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .problem-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .problem-number {
+            background: var(--primary-color);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .problem-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .problem-content {
+            padding: 2rem;
+        }
+
+        .problem-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .chinese {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--accent-color);
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+
+        .hint-button {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #d97706 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hint-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hint-button.active {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        }
+
+        .hint-content {
+            padding: 0;
+            display: none;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hint-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hint-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .hint-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hint-section h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hint-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hint-section li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .hint-section li:last-child {
+            border-bottom: none;
+        }
+
+        .hint-section li::before {
+            content: '💡';
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content-wrapper {
+                padding: 1rem;
+            }
+
+            .problem-header {
+                padding: 1rem;
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .problem-content {
+                padding: 1rem;
+            }
+
+            .hint-sections {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .chinese {
+                padding: 1rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>英国数学奥林匹克竞赛</h1>
+            <div class="subtitle">第一轮题目集</div>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="problem fade-in">
+                <div class="problem-header">
+                    <div class="problem-number">1</div>
+                    <h2 class="problem-title">快乐数字问题</h2>
+                </div>
+                <div class="problem-content">
+                    <p class="problem-text">We say that the positive integer 𝑛 ≥ 3 is happy if it is possible to arrange 𝑛 different positive integers in a circle such that two conditions are satisfied:
+                    (a) If integers 𝑢 and 𝑣 in the circle are neighbours, then either 𝑢 divides 𝑣 or 𝑣 divides 𝑢;
+                    (b) If different integers 𝑢 and 𝑣 are in the circle but are not neighbours, then neither divides the other.
+                    Determine, with proof, which positive integers 𝑛 in the range 3 ≤ 𝑛 ≤ 12 are happy.</p>
+                    
+                    <div class="chinese">
+                        我们说一个正整数 𝑛 ≥ 3 是"快乐的"，如果可以把 𝑛 个不同的正整数排成一个圈，满足以下两个条件： (a) 如果圈中的整数 𝑢 和 𝑣 相邻，那么 𝑢 整除 𝑣 或 𝑣 整除 𝑢； (b) 如果圈中不同的整数 𝑢 和 𝑣 不相邻，那么它们互相不整除。请证明并确定在 3 ≤ 𝑛 ≤ 12 的范围内哪些正整数 𝑛 是快乐的。
+                    </div>
+                    
+                    <button class="hint-button" onclick="toggleHint(this)">
+                        <i class="fas fa-lightbulb"></i>
+                        查看提示
+                    </button>
+                    <div class="hint-content">
+                        <div class="hint-sections">
+                            <div class="hint-section">
+                                <h4><i class="fas fa-globe"></i> English Hints</h4>
+                                <ul>
+                                    <li>The arrangement of numbers must form a divisibility chain (e.g., a_1 | a_2 | ... | a_n).</li>
+                                    <li>Because the numbers are in a circle, the last number must divide the first, or vice-versa.</li>
+                                    <li>This circular divisibility is a strong restriction.</li>
+                                    <li>Test small values of 'n' to find a pattern.</li>
+                                    <li>Example for n=3: {1, 2, 4}.</li>
+                                    <li>Example for n=4: {1, 2, 4, 8}.</li>
+                                    <li>For n=5, you'd need a set of 5 distinct numbers in a geometric progression where the last term divides the first.</li>
+                                </ul>
+                            </div>
+                            <div class="hint-section">
+                                <h4>中文提示</h4>
+                                <ul>
+                                    <li>数字的排列必须形成一个整除链（例如 a_1 | a_2 | ... | a_n）。</li>
+                                    <li>因为数字是围成一个圈，所以最后一个数字必须整除第一个数字，反之亦然。</li>
+                                    <li>这种循环整除是一个很强的限制。</li>
+                                    <li>测试小的 'n' 值以寻找规律。</li>
+                                    <li>n=3 的例子：{1, 2, 4}。</li>
+                                    <li>n=4 的例子：{1, 2, 4, 8}。</li>
+                                    <li>对于 n=5，你需要一组5个不同的数字，形成一个等比数列，其中最后一项能整除第一项。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="problem fade-in">
+                <div class="problem-header">
+                    <div class="problem-number">2</div>
+                    <h2 class="problem-title">魔术师戏法问题</h2>
+                </div>
+                <div class="problem-content">
+                    <p class="problem-text">A magician performs a trick with a deck of 𝑛 cards that are numbered from 1 to 𝑛. The magician prepares for the trick by putting the cards in an order of her choosing. Then she challenges a member of the audience to write an integer on a board. The magician turns over the cards one by one, in their pre-arranged order. Every time the magician turns over a card, the audience member multiplies the number on the board by −1, adds it to the number on the card, writes the result on the board, and erases the old number. The magician guarantees that, no matter which initial integer is chosen, the initial and final numbers will sum to 0.
+                    Determine for which natural numbers 𝑛 the magician can perform the trick. You must both prove that the trick is possible for the numbers you claim, and prove that it is not possible for any other numbers.</p>
+                    
+                    <div class="chinese">
+                        一位魔术师用一副从 1 到 𝑛 编号的 𝑛 张牌表演一个戏法。魔术师通过按自己选择的顺序排列这些牌来准备戏法。然后她让一位观众在板上写一个整数。魔术师按预先排好的顺序一张一张地翻牌。每次魔术师翻开一张牌，观众就把板上的数字乘以 -1，然后加上牌上的数字，把结果写在板上，并擦掉原来的数字。魔术师保证，无论最初选择哪个整数，最初和最终的数字之和都为 0。请确定魔术师可以在哪些自然数 𝑛 的情况下表演这个戏法。你必须证明你所声称的数字是可能的，并证明对于任何其他数字都是不可能的。
+                    </div>
+                    
+                    <button class="hint-button" onclick="toggleHint(this)">
+                        <i class="fas fa-lightbulb"></i>
+                        查看提示
+                    </button>
+                    <div class="hint-content">
+                        <div class="hint-sections">
+                            <div class="hint-section">
+                                <h4><i class="fas fa-globe"></i> English Hints</h4>
+                                <ul>
+                                    <li>Write down the first few numbers in the process.</li>
+                                    <li>The cards are numbered 1, 2, ..., n.</li>
+                                    <li>The set of numbers on the cards evolves at each step.</li>
+                                    <li>If n is odd, the sum of the numbers is n(n+1)/2, which is not divisible by n.</li>
+                                    <li>For the process to terminate, the alternating sum of the numbers must be zero.</li>
+                                    <li>This means the set of numbers can be partitioned into two subsets with equal sums.</li>
+                                    <li>This implies the total sum of the numbers must be even.</li>
+                                    <li>This gives a condition on n. What is the form of n?</li>
+                                </ul>
+                            </div>
+                            <div class="hint-section">
+                                <h4>中文提示</h4>
+                                <ul>
+                                    <li>写下过程中的前几个数字。</li>
+                                    <li>卡片编号为 1, 2, ..., n。</li>
+                                    <li>卡片上的数字集合在每一步都会演变。</li>
+                                    <li>如果 n 是奇数，数字的总和是 n(n+1)/2，它不能被 n 整除。</li>
+                                    <li>为了使过程终止，数字的交替和必须为零。</li>
+                                    <li>这意味着这组数字可以被分成两个总和相等的子集。</li>
+                                    <li>这意味着数字的总和必须是偶数。</li>
+                                    <li>这给出了一个关于 n 的条件。n 的形式是什么？</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="problem fade-in">
+                <div class="problem-header">
+                    <div class="problem-number">3</div>
+                    <h2 class="problem-title">博弈论游戏问题</h2>
+                </div>
+                <div class="problem-content">
+                    <p class="problem-text">Rhian and Jack are playing a game in which initially the number 10^6 is written on a blackboard. If the current number on the board is 𝑛, a move consists of choosing two different positive integers 𝑎, 𝑏 such that 𝑛 = 𝑎𝑏 and replacing 𝑛 with |𝑎 − 𝑏|. Rhian starts, then the players make moves alternately. A player loses if they are unable to move.
+                    Determine, with proof, which player has a winning strategy.</p>
+                    
+                    <div class="chinese">
+                        Rhian 和 Jack 正在玩一个游戏，最初黑板上写着数字 10^6。如果板上当前的数字是 𝑛，一步棋就是选择两个不同的正整数 𝑎, 𝑏，使得 𝑛 = 𝑎𝑏，然后用 |𝑎 − 𝑏| 替换 𝑛。Rhian 先走，然后玩家交替走棋。如果一个玩家无法走棋，他就输了。请证明并确定哪个玩家有必胜策略。
+                    </div>
+                    
+                    <button class="hint-button" onclick="toggleHint(this)">
+                        <i class="fas fa-lightbulb"></i>
+                        查看提示
+                    </button>
+                    <div class="hint-content">
+                        <div class="hint-sections">
+                            <div class="hint-section">
+                                <h4><i class="fas fa-globe"></i> English Hints</h4>
+                                <ul>
+                                    <li>This is a game theory problem. Think about winning and losing positions.</li>
+                                    <li>Consider the parity of the number.</li>
+                                    <li>Work backwards from the end of the game.</li>
+                                </ul>
+                            </div>
+                            <div class="hint-section">
+                                <h4>中文提示</h4>
+                                <ul>
+                                    <li>这是一个博弈论问题。考虑必胜和必败的位置。</li>
+                                    <li>考虑奇偶性。</li>
+                                    <li>从游戏结束时开始倒推。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="problem fade-in">
+                <div class="problem-header">
+                    <div class="problem-number">4</div>
+                    <h2 class="problem-title">几何证明问题</h2>
+                </div>
+                <div class="problem-content">
+                    <p class="problem-text">In the acute-angled triangle 𝐴𝐵𝐶 we have 𝐴𝐵 < 𝐴𝐶 < 𝐵𝐶. The midpoint of 𝐵𝐶 is 𝑀. There is a point 𝑃 on the line segment 𝐴𝑀 such that 𝐴𝐵 = 𝐶𝑃, and ∠𝑃𝐴𝐵 = ∠𝐵𝐶𝑃.
+                    Prove that ∠𝐶𝑃𝐵 = 90◦.</p>
+                    
+                    <div class="chinese">
+                        在锐角三角形 𝐴𝐵𝐶 中，我们有 𝐴𝐵 < 𝐴𝐶 < 𝐵𝐶。𝐵𝐶 的中点是 𝑀。在線段 𝐴𝑀 上有一點 𝑃，使得 𝐴𝐵 = 𝐶𝑃，且 ∠𝑃𝐴𝐵 = ∠𝐵𝐶𝑃。证明 ∠𝐶ＰＢ = 90◦。
+                    </div>
+                    
+                    <button class="hint-button" onclick="toggleHint(this)">
+                        <i class="fas fa-lightbulb"></i>
+                        查看提示
+                    </button>
+                    <div class="hint-content">
+                        <div class="hint-sections">
+                            <div class="hint-section">
+                                <h4><i class="fas fa-globe"></i> English Hints</h4>
+                                <ul>
+                                    <li>Use geometric methods. Draw a diagram.</li>
+                                    <li>M is the midpoint of BC. What does this imply?</li>
+                                    <li>Construct a point D such that M is the midpoint of AD.</li>
+                                    <li>Look for congruent or similar triangles.</li>
+                                </ul>
+                            </div>
+                            <div class="hint-section">
+                                <h4>中文提示</h4>
+                                <ul>
+                                    <li>使用几何方法。画一个图。</li>
+                                    <li>M 是 BC 的中点。这意味着什么？</li>
+                                    <li>构造一个点 D，使得 M 是 AD 的中点。</li>
+                                    <li>寻找全等或相似的三角形。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="problem fade-in">
+                <div class="problem-header">
+                    <div class="problem-number">5</div>
+                    <h2 class="problem-title">数论证明问题</h2>
+                </div>
+                <div class="problem-content">
+                    <p class="problem-text">Let 𝑝 be a prime number, and let 𝑛 be the smallest positive integer, strictly greater than 1, for which 𝑛^6 − 1 is divisible by 𝑝.
+                    Prove that at least one of (𝑛 + 1)^6 − 1 and (𝑛 + 2)^6 − 1 is divisible by 𝑝.</p>
+                    
+                    <div class="chinese">
+                        设 𝑝 是一个素数，并设 𝑛 是大于 1 的最小正整数，使得 𝑛^6 − 1 可被 𝑝 整除。证明 (𝑛 + 1)^6 − 1 和 (𝑛 + 2)^6 − 1 中至少有一个可被 𝑝 整除。
+                    </div>
+                    
+                    <button class="hint-button" onclick="toggleHint(this)">
+                        <i class="fas fa-lightbulb"></i>
+                        查看提示
+                    </button>
+                    <div class="hint-content">
+                        <div class="hint-sections">
+                            <div class="hint-section">
+                                <h4><i class="fas fa-globe"></i> English Hints</h4>
+                                <ul>
+                                    <li>Factorize the expression n^6 - 1 as (n-1)(n+1)(n^2+n+1)(n^2-n+1).</li>
+                                    <li>Since p divides n^6 - 1, it must divide one of these factors.</li>
+                                    <li>The condition that n is the smallest integer > 1 is crucial. This implies p does not divide k^6 - 1 for 1 < k < n.</li>
+                                    <li>This minimality helps rule out p dividing factors like (n-1) or (n-2) in many cases.</li>
+                                    <li>Analyze the problem by cases, based on which of the four factors of n^6 - 1 is divisible by p.</li>
+                                    <li>Consider small values of n (e.g., 2, 3) as special cases where the minimality argument might apply differently.</li>
+                                </ul>
+                            </div>
+                            <div class="hint-section">
+                                <h4>中文提示</h4>
+                                <ul>
+                                    <li>将表达式 n^6 - 1 因式分解为 (n-1)(n+1)(n^2+n+1)(n^2-n+1)。</li>
+                                    <li>由于 p 整除 n^6 - 1，它必须整除这些因子之一。</li>
+                                    <li>n 是大于 1 的最小整数这一条件至关重要。这意味着对于 1 < k < n，p 不整除 k^6 - 1。</li>
+                                    <li>在许多情况下，这个最小性有助于排除 p 整除像 (n-1) 或 (n-2) 这样的因子。</li>
+                                    <li>根据 n^6 - 1 的四个因子中哪一个能被 p 整除，分情况分析问题。</li>
+                                    <li>将 n 的小值（例如 2, 3）作为特殊情况考虑，在这些情况下最小性论证的应用可能不同。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="problem fade-in">
+                <div class="problem-header">
+                    <div class="problem-number">6</div>
+                    <h2 class="problem-title">组合几何问题</h2>
+                </div>
+                <div class="problem-content">
+                    <p class="problem-text">Björk has 64 sugar cubes, all of size 1 × 1 × 1. Each sugar cube is either white or demerara or muscovado in flavour. She piles the sugar cubes into a neat 4 × 4 × 4 cube.
+                    Prove that there must be 12 sugar cubes of the same flavour which can be put into 6 disjoint pairs so that the distance between the centres of the cubes in each pair is the same.</p>
+                    
+                    <div class="chinese">
+                        Björk 有 64 块方糖，大小均为 1 × 1 × 1。每块方糖的味道不是白色、德梅拉拉就是黑糖。她将方糖堆成一个整齐的 4 × 4 × 4 的立方体。证明一定有 12 块相同味道的方糖，可以分成 6 个不相交的配对，使得每对中方糖中心之间的距离相同。
+                    </div>
+                    
+                    <button class="hint-button" onclick="toggleHint(this)">
+                        <i class="fas fa-lightbulb"></i>
+                        查看提示
+                    </button>
+                    <div class="hint-content">
+                        <div class="hint-sections">
+                            <div class="hint-section">
+                                <h4><i class="fas fa-globe"></i> English Hints</h4>
+                                <ul>
+                                    <li>This problem uses the pigeonhole principle.</li>
+                                    <li>Consider the different possible distances between cube centers.</li>
+                                    <li>Count the total number of possible pairs and compare with the pigeonhole principle.</li>
+                                </ul>
+                            </div>
+                            <div class="hint-section">
+                                <h4>中文提示</h4>
+                                <ul>
+                                    <li>这个问题使用鸽笼原理。</li>
+                                    <li>考虑立方体中心之间可能的不同距离。</li>
+                                    <li>计算可能的配对总数并与鸽笼原理进行比较。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleHint(button) {
+            const content = button.nextElementSibling;
+            const isActive = button.classList.contains('active');
+            
+            if (isActive) {
+                button.classList.remove('active');
+                content.classList.remove('show');
+                button.innerHTML = '<i class="fas fa-lightbulb"></i> 查看提示';
+            } else {
+                button.classList.add('active');
+                content.classList.add('show');
+                button.innerHTML = '<i class="fas fa-eye-slash"></i> 隐藏提示';
+            }
+        }
+
+        // Add fade-in animation to problems on scroll
+        function checkScroll() {
+            const problems = document.querySelectorAll('.problem');
+            problems.forEach(problem => {
+                const rect = problem.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    problem.classList.add('fade-in');
+                }
+            });
+        }
+
+        // Initial check
+        checkScroll();
+        
+        // Check on scroll
+        window.addEventListener('scroll', checkScroll);
+        
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
